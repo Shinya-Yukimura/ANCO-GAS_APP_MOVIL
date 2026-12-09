@@ -1,0 +1,61 @@
+<ion-split-pane when="lg" contentId="main-content">
+
+  <ion-menu contentId="main-content" type="overlay" class="custom-sidebar">
+
+    <ion-content class="menu-content">
+
+      <div class="menu-header">
+        <h2>Menú Principal</h2>
+      </div>
+
+      <ion-list lines="none">
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/dashboard" routerDirection="root" routerLinkActive="active-item">
+            <ion-icon slot="start" name="home-outline"></ion-icon>
+            <ion-label>Dashboard</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/usuarios" routerDirection="root" routerLinkActive="active-item">
+            <ion-icon slot="start" name="people-outline"></ion-icon>
+            <ion-label>Usuarios</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/ventas" routerDirection="root" routerLinkActive="active-item">
+            <ion-icon slot="start" name="cash-outline"></ion-icon>
+            <ion-label>Ventas</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item
+            routerLink="/app/inventario"
+            routerDirection="root"
+            routerLinkActive="active-item">
+
+            <ion-icon slot="start" name="cube-outline"></ion-icon>
+            <ion-label>Inventario</ion-label>
+
+          </ion-item>
+        </ion-menu-toggle>
+
+      </ion-list>
+
+    </ion-content>
+
+    <div class="menu-footer">
+      <button class="btn-logout" (click)="onLogout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+
+</ion-split-pane>

@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.form-toolbar {
+  --background: #0d1321;
+  --color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  
+  ion-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  ion-button {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: none;
+  }
+}
+
+.form-bg {
+  --background: #0d1321;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.size-half {
+  flex: 1;
+  width: 50%;
+}
+
+.form-item {
+  --background: rgba(255, 255, 255, 0.01);
+  --border-color: rgba(255, 255, 255, 0.04);
+  --border-radius: 8px;
+  --border-style: solid;
+  --border-width: 1px;
+  --highlight-color-focused: #00f3ff;
+  margin: 0;
+
+  ion-input, ion-select, ion-textarea {
+    --color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+
+  ion-select {
+    width: 100%;
+  }
+}
+
+.textarea-item {
+  margin-bottom: 20px;
+}
+
+.action-container {
+  margin-top: 10px;
+}
+
+.btn-submit {
+  --background: linear-gradient(135deg, #0083b0 0%, #00b4db 100%);
+  --color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  height: 44px;
+  --border-radius: 8px;
+  margin: 0;
+}
+
+ion-item[disabled] {
+  opacity: 0.3;
+  --border-color: rgba(255, 255, 255, 0.02);
+}

@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true" class="login-bg">
+
+  <video 
+    #bgVideo
+    autoplay 
+    muted 
+    loop 
+    playsinline
+    preload="auto"
+    class="bg-video">
+    <source src="assets/Wallpaper/Fondo.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="login-wrapper">
+    <form #loginForm="ngForm" (ngSubmit)="$event.preventDefault(); login()" class="login-card">
+
+      <div class="logo">⛽ GRIFO ANCO</div>
+      <p class="subtitle">Sistema interno de control</p>
+
+      <ion-item fill="outline" class="custom-item">
+        <ion-input 
+          label="Correo electrónico" 
+          labelPlacement="floating" 
+          type="email" 
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          placeholder="ejemplo@correo.com">
+          <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+        </ion-input>
+      </ion-item>
+
+      <ion-item fill="outline" class="custom-item ion-margin-top">
+        <ion-input 
+          label="Contraseña" 
+          labelPlacement="floating" 
+          type="password" 
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          placeholder="••••••••">
+          <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+        </ion-input>
+      </ion-item>
+
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        class="login-btn" 
+        [disabled]="loginForm.invalid || loading">
+        <span *ngIf="!loading">Ingresar</span>
+        <span *ngIf="loading">Cargando...</span>
+        <ion-icon *ngIf="!loading" name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+
+      <p class="footer">Sistema interno de empleados</p>
+
+    </form>
+  </div>
+
+</ion-content>

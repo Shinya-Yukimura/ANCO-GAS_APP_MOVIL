@@ -1,0 +1,260 @@
+.minimal-toolbar {
+  --background: #0f1322;
+  --color: #ffffff;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-weight: 600;
+
+  ion-title {
+    font-size: 1.15rem;
+  }
+}
+
+.minimal-bg {
+  --background: #0f1322;
+  padding: 16px;
+}
+
+.btn-action-toolbar {
+  --color: #616e88;
+  margin-right: 8px;
+}
+
+.btn-new-sale {
+  --background: rgba(0, 176, 255, 0.1);
+  --color: #00b0ff;
+  --border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(0, 176, 255, .2);
+
+  ion-icon {
+    font-size: 1.1rem;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  gap: 12px;
+
+  span {
+    color: #4a5568;
+    font-size: .9rem;
+    font-weight: 500;
+  }
+}
+
+.cards-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 30px;
+}
+
+.minimal-card {
+  background: #161b2e;
+  border: 1px solid rgba(255,255,255,.04);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  transition: .2s;
+
+  &:active {
+    transform: scale(.99);
+  }
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+
+  .ticket-info {
+    display: flex;
+    flex-direction: column;
+
+    .lbl-ticket {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .lbl-date {
+      color: #616e88;
+      font-size: .75rem;
+      margin-top: 2px;
+    }
+  }
+
+  .payment-tag {
+    background: rgba(0,176,255,.08);
+    color: #00b0ff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .product-name {
+      color: #e2e8f0;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .product-qty {
+      color: #a0aec0;
+      font-size: .8rem;
+    }
+
+    .product-unit-price {
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+}
+
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,.05);
+  padding-top: 12px;
+  margin-top: 12px;
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+
+      &.pagado {
+        background: #10b981;
+      }
+
+      &.anulado {
+        background: #ef4444;
+      }
+
+      &.pendiente {
+        background: #f59e0b;
+      }
+    }
+
+    .status-text {
+      color: #a0aec0;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+  }
+
+  .total-box {
+    text-align: right;
+
+    .total-label {
+      color: #616e88;
+      font-size: .65rem;
+      font-weight: 700;
+    }
+
+    .total-value {
+      color: #00e5ff;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+  }
+}
+
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 65vh;
+  text-align: center;
+  padding: 32px;
+
+  .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #161b2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+
+    ion-icon {
+      font-size: 2rem;
+      color: #3b4661;
+    }
+  }
+
+  h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  p {
+    color: #616e88;
+    font-size: .85rem;
+    margin-top: 6px;
+  }
+}
+
+.fade-in {
+  animation: fadeIn .35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

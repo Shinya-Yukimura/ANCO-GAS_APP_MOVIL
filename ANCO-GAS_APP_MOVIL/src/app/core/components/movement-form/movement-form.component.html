@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="form-toolbar">
+    <ion-title>Movimiento: {{ combustible?.nombre }}</ion-title>
+    <ion-button slot="end" fill="clear" color="medium" (click)="cerrar()">Cerrar</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-bg ion-padding">
+  <div class="stock-info-badge ion-margin-bottom">
+    Stock Actual en Tanques: <strong>{{ combustible?.stock_actual }} gal</strong>
+  </div>
+
+  <form [formGroup]="movementForm" (ngSubmit)="guardar()">
+    
+    <div class="form-row">
+      <ion-item class="form-item size-half">
+        <ion-select label="Tipo de Flujo" labelPlacement="stacked" formControlName="tipo" interface="popover">
+          <ion-select-option value="INGRESO">➕ Entrada (Ingreso)</ion-select-option>
+          <ion-select-option value="SALIDA">➖ Salida (Egreso/Merma)</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="form-item size-half">
+        <ion-select label="Motivo" labelPlacement="stacked" formControlName="motivo" interface="popover">
+          <ion-select-option value="COMPRA">Compra a Distribuidora</ion-select-option>
+          <ion-select-option value="MERMA">Merma por Evaporación</ion-select-option>
+          <ion-select-option value="AJUSTE">Ajuste de Inventario</ion-select-option>
+          <ion-select-option value="PRUEBA">Prueba de Surtidor (Calibración)</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-row">
+      <ion-item class="form-item size-half">
+        <ion-input label="Cantidad (Galones)" labelPlacement="stacked" type="number" formControlName="cantidad" placeholder="0.00"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item size-half">
+        <ion-input label="Precio Ref. Unitario" labelPlacement="stacked" type="number" formControlName="precio_unitario" placeholder="0.00"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-row">
+      <ion-item class="form-item full-width">
+        <ion-select label="Turno" labelPlacement="stacked" formControlName="turno" interface="popover">
+          <ion-select-option value="TURNO_1">Turno Mañana (T1)</ion-select-option>
+          <ion-select-option value="TURNO_2">Turno Tarde (T2)</ion-select-option>
+          <ion-select-option value="TURNO_3">Turno Noche (T3)</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <ion-item class="form-item textarea-item">
+      <ion-textarea label="Observaciones / Notas" labelPlacement="stacked" formControlName="observacion" placeholder="Detalles de la cisterna, nro factura..." rows="2"></ion-textarea>
+    </ion-item>
+
+    <div class="action-container">
+      <ion-button expand="block" type="submit" [disabled]="movementForm.invalid" color="success" class="btn-submit">
+        Aplicar Operación de Stock
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

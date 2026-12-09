@@ -1,0 +1,73 @@
+<div class="form-overlay" *ngIf="isOpen">
+  <div class="form-card">
+    
+    <div class="form-header">
+      <h2>{{ modoEdicion ? 'Editar Personal' : 'Registrar Nuevo Personal' }}</h2>
+      <button type="button" class="btn-close" (click)="cerrar()">✕</button>
+    </div>
+
+    <div class="form-body">
+      <form (ngSubmit)="confirmarGuardar()" autocomplete="off">
+        
+        <input type="text" style="display:none;" aria-hidden="true" />
+        <input type="password" style="display:none;" aria-hidden="true" />
+        
+        <div class="input-group">
+          <label>Nombres</label>
+          <input type="text" name="nuevo_nombre" [(ngModel)]="form.nombre" required autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label>Apellidos</label>
+          <input type="text" name="nuevo_apellido" [(ngModel)]="form.apellidos" autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label>Correo Electrónico</label>
+          <input type="email" name="registro_email" [(ngModel)]="form.email" required autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label>Rol asignado en la Estación</label>
+          <select name="rol_id" [(ngModel)]="form.rol_id" required>
+            <option [ngValue]="null" disabled>Seleccione un rol...</option>
+            <option *ngFor="let rol of roles" [ngValue]="rol.id">
+              {{ rol.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Turno Asignado</label>
+          <select name="turno_asignado" [(ngModel)]="form.turno_asignado">
+            <option [ngValue]="null">Sin turno</option>
+            <option [ngValue]="'Mañana'">Mañana</option>
+            <option [ngValue]="'Tarde'">Tarde</option>
+            <option [ngValue]="'Noche'">Noche</option>
+          </select>
+        </div>
+
+        <div class="input-group" *ngIf="!modoEdicion">
+          <label>Contraseña de Acceso</label>
+          <input type="password" name="registro_password" [(ngModel)]="form.password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+        </div>
+
+        <div class="input-group" *ngIf="!modoEdicion">
+          <label>Confirmar Contraseña</label>
+          <input type="password" name="registro_confirm" [(ngModel)]="form.confirmPassword" placeholder="Repita la contraseña" autocomplete="new-password" />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancelar" (click)="cerrar()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-guardar" [disabled]="!formularioValido()">
+            {{ modoEdicion ? 'Guardar Cambios' : 'Dar de Alta' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="form-toolbar">
+    <ion-title>{{ modoEdicion ? 'Editar Producto' : 'Nuevo Producto' }}</ion-title>
+    <ion-button slot="end" fill="clear" color="medium" (click)="cerrar()">Cerrar</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-bg ion-padding">
+  <form [formGroup]="productForm" (ngSubmit)="guardar()">
+    
+    <div class="form-row">
+      <ion-item class="form-item size-half">
+        <ion-input label="Código" labelPlacement="stacked" type="text" formControlName="codigo" placeholder="Ej. G95"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item size-half">
+        <ion-input label="Nombre Comercial" labelPlacement="stacked" type="text" formControlName="nombre" placeholder="Ej. Gasolina 95"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-row">
+      <ion-item class="form-item size-half">
+        <ion-select label="Tipo" labelPlacement="stacked" formControlName="tipo" (ionChange)="cambiarTipo($event)" interface="popover">
+          <ion-select-option value="Gasolina">Gasolina</ion-select-option>
+          <ion-select-option value="Diésel">Diésel</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="form-item size-half" [disabled]="productForm.get('tipo')?.value === 'Diésel'">
+        <ion-input label="Octanaje" labelPlacement="stacked" type="number" formControlName="octanaje" placeholder="Ej. 95"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-row">
+      <ion-item class="form-item size-half">
+        <ion-input label="Stock Actual" labelPlacement="stacked" type="number" formControlName="stock_actual" placeholder="0.00"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item size-half">
+        <ion-input label="Stock Mínimo" labelPlacement="stacked" type="number" formControlName="stock_minimo" placeholder="0.00"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-row">
+      <ion-item class="form-item size-half">
+        <ion-input label="Precio Compra" labelPlacement="stacked" type="number" formControlName="precio_compra" placeholder="0.00"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item size-half">
+        <ion-input label="Precio Venta" labelPlacement="stacked" type="number" formControlName="precio_venta" placeholder="0.00"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="action-container">
+      <ion-button expand="block" type="submit" [disabled]="productForm.invalid" class="btn-submit">
+        {{ modoEdicion ? 'Guardar Cambios' : 'Registrar Combustible' }}
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

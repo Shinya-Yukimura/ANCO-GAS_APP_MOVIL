@@ -1,0 +1,124 @@
+<ion-content>
+  <div class="background-dark">
+    <div class="usuarios-container">
+
+      <div class="topbar">
+        <div>
+          <h1>Gestión de Usuarios</h1>
+          <p>Monitorea, filtra y administra los accesos del sistema</p>
+        </div>
+
+        <button class="btn-primary" (click)="abrirModalNuevoUsuario()">
+          + Nuevo Usuario
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h2>{{ totalUsuarios }}</h2>
+          <p>Total Usuarios</p>
+        </div>
+
+        <div class="stat-card active">
+          <h2>{{ usuariosActivos }}</h2>
+          <p>Activos</p>
+        </div>
+
+        <div class="stat-card warning">
+          <h2>{{ supervisores }}</h2>
+          <p>Supervisores</p>
+        </div>
+
+        <div class="stat-card danger">
+          <h2>{{ superAdmins }}</h2>
+          <p>Super Admins</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input
+          type="text"
+          [(ngModel)]="buscarTexto"
+          (input)="aplicarFiltros()"
+          placeholder="Buscar por nombre o correo..."
+        />
+
+        <select [(ngModel)]="rolSeleccionado" (change)="aplicarFiltros()">
+          <option value="todos">Todos</option>
+          <option *ngFor="let rol of rolesDisponibles" [value]="rol.nombre">
+            {{ rol.nombre }}
+          </option>
+        </select>
+
+        <select [(ngModel)]="estadoSeleccionado" (change)="aplicarFiltros()">
+          <option value="todos">Todos</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let u of usuariosFiltrados">
+              <td>
+                <div class="user-info">
+                  <div class="avatar">
+                    {{ u.nombre?.charAt(0)?.toUpperCase() || 'U' }}
+                  </div>
+                  <div>
+                    <strong>{{ u.nombre }} {{ u.apellidos }}</strong>
+                    <p>{{ u.correo }}</p>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <span class="badge">{{ u.role }}</span>
+              </td>
+
+              <td>
+                <span class="status" [ngClass]="u.estado ? 'active-status' : 'inactive-status'">
+                  {{ u.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+
+              <td>
+                <button class="btn-edit" (click)="editarUsuario(u)">
+                  Editar
+                </button>
+
+                <button class="btn-delete" (click)="confirmarEliminar(u)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="usuariosFiltrados.length === 0">
+              <td colspan="4" style="text-align:center; padding:20px;">
+                No hay usuarios
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</ion-content> <app-user-form
+  [isOpen]="modalAbierto"
+  [modoEdicion]="modoEdicion"
+  [roles]="rolesDisponibles"
+  [form]="form"
+  (close)="cerrarModal()"
+  (save)="guardarUsuario($event)">
+</app-user-form>

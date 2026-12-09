@@ -1,0 +1,128 @@
+<ion-header class="ion-no-border tech-header">
+  <ion-toolbar>
+    <ion-title>
+      <span class="brand-title">CONTROL</span> 
+      <span class="brand-subtitle">INVENTARIO</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tech-bg">
+  <div class="segment-container">
+    <ion-segment [(ngModel)]="vistaActual" class="tech-segment">
+      <ion-segment-button value="combustibles">
+        <ion-label>Combustibles</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="movimientos">
+        <ion-label>Movimientos</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <div *ngIf="vistaActual === 'combustibles'" class="fade-in">
+    <div class="ion-text-end action-container">
+      <ion-button class="btn-tech-add" (click)="abrirModalCrear()">
+        <ion-icon slot="start" [icon]="addIcon"></ion-icon>
+        Añadir Producto
+      </ion-button>
+    </div>
+
+    <div class="list-container">
+      <ion-list lines="none" class="tech-list">
+        <ion-item *ngFor="let prod of combustibles" class="tech-item-row">
+          <ion-label>
+            <div class="prod-meta">
+              <span class="prod-code">{{ prod.codigo }}</span>
+              <span class="prod-price">${{ prod.precio_venta | number:'1.2-2' }}</span>
+            </div>
+            <h2 class="prod-title">{{ prod.nombre }}</h2>
+          </ion-label>
+          
+          <div slot="end" class="action-buttons">
+            <ion-button fill="clear" class="btn-action view" (click)="verDetalleCompleto(prod, 'combustible')">
+              <ion-icon slot="icon-only" [icon]="eyeIcon"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" class="btn-action trans" (click)="abrirModalMovimiento(prod)">
+              <ion-icon slot="icon-only" [icon]="swapIcon"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" class="btn-action edit" (click)="abrirModalEditar(prod)">
+              <ion-icon slot="icon-only" [icon]="createIcon"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" class="btn-action delete" (click)="eliminarCombustible(prod.id)">
+              <ion-icon slot="icon-only" [icon]="trashIcon"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+
+  <div *ngIf="vistaActual === 'movimientos'" class="fade-in">
+    <div class="list-container">
+      <div class="panel-header">
+        <h3>Últimos 20 Registros</h3>
+      </div>
+      
+      <ion-list lines="none" class="tech-list">
+        <ion-item *ngFor="let mov of movimientos" class="tech-item-row">
+          <ion-label>
+            <div class="prod-meta">
+              <span class="mov-date">{{ mov.fecha | date:'dd/MM HH:mm' }}</span>
+              <span class="tech-badge" [ngClass]="mov.cantidad >= 0 ? 'badge-in' : 'badge-out'">
+                {{ mov.cantidad >= 0 ? '+' : '' }}{{ mov.cantidad }} gal
+              </span>
+            </div>
+            <h2 class="prod-title">{{ mov.combustibles?.nombre || 'Desconocido' }}</h2>
+          </ion-label>
+
+          <div slot="end">
+            <ion-button fill="clear" class="btn-action view" (click)="verDetalleCompleto(mov, 'movimiento')">
+              <ion-icon slot="icon-only" [icon]="eyeIcon"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="isModalDetalleOpen" (didDismiss)="isModalDetalleOpen = false" [backdropDismiss]="true" class="tech-modal-compact">
+    <div class="modal-wrapper-content">
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="modal-toolbar-setup">
+          <ion-title>Detalles del Registro</ion-title>
+          <ion-button slot="end" fill="clear" color="medium" class="btn-close-text" (click)="isModalDetalleOpen = false">Cerrar</ion-button>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="modal-tech-bg ion-padding" scroll-y="false">
+        <div *ngIf="detalleSeleccionado" class="detail-display">
+          
+          <div *ngIf="detalleSeleccionado.tipoView === 'combustible'">
+            <div class="detail-header-block">
+              <h3 class="highlight-text">{{ detalleSeleccionado.nombre }}</h3>
+            </div>
+            <div class="detail-row"><span class="label">Código:</span> <span class="val">{{ detalleSeleccionado.codigo }}</span></div>
+            <div class="detail-row"><span class="label">Tipo:</span> <span class="val">{{ detalleSeleccionado.tipo }}</span></div>
+            <div class="detail-row" *ngIf="detalleSeleccionado.octanaje"><span class="label">Octanaje:</span> <span class="val">{{ detalleSeleccionado.octanaje }} Oct</span></div>
+            <div class="detail-row"><span class="label">Unidad de Medida:</span> <span class="val">{{ detalleSeleccionado.unidad_medida }}</span></div>
+            <div class="detail-row"><span class="label">Stock Actual:</span> <span class="val neon-text">{{ detalleSeleccionado.stock_actual }} gal</span></div>
+            <div class="detail-row"><span class="label">Stock Mínimo:</span> <span class="val text-muted">{{ detalleSeleccionado.stock_minimo }} gal</span></div>
+            <div class="detail-row"><span class="label">Precio Compra:</span> <span class="val">${{ detalleSeleccionado.precio_compra }}</span></div>
+            <div class="detail-row"><span class="label">Precio Venta:</span> <span class="val money">${{ detalleSeleccionado.precio_venta }}</span></div>
+          </div>
+
+          <div *ngIf="detalleSeleccionado.tipoView === 'movimiento'">
+            <div class="detail-header-block">
+              <h3 class="highlight-text">{{ detalleSeleccionado.combustibles?.nombre || 'Flujo de Sistema' }}</h3>
+            </div>
+            <div class="detail-row"><span class="label">Fecha y Hora:</span> <span class="val">{{ detalleSeleccionado.fecha | date:'medium' }}</span></div>
+            <div class="detail-row"><span class="label">Variación:</span> <span class="val neon-text">{{ detalleSeleccionado.cantidad }} galones</span></div>
+            <div class="detail-row"><span class="label">Operación:</span> <span class="val">{{ detalleSeleccionado.tipo || 'Automática' }}</span></div>
+            <div class="detail-row"><span class="label">Responsable ID:</span> <span class="val text-muted">{{ detalleSeleccionado.usuario_id || 'Sistema Central' }}</span></div>
+          </div>
+
+        </div>
+      </ion-content>
+    </div>
+  </ion-modal>
+</ion-content>

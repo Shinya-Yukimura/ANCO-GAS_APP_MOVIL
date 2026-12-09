@@ -1,0 +1,63 @@
+<ion-content class="ion-padding home-bg">
+  <div class="home-container">
+    
+    <div class="user-section ion-padding-bottom">
+      <h2>Hola, Admin 👋</h2>
+      <p>
+        <ion-text color="medium">Rol: <strong>Administrador</strong></ion-text>
+      </p>
+    </div>
+
+    <div class="kpi-container">
+      <ion-card class="kpi-card">
+        <ion-card-content>
+          <div class="kpi-header">
+            <ion-icon name="cash-outline" color="primary"></ion-icon>
+            <h3>Ventas Hoy</h3>
+          </div>
+          <p class="kpi-value">S/ 8,540</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="kpi-card">
+        <ion-card-content>
+          <div class="kpi-header">
+            <ion-icon name="stats-chart-outline" color="success"></ion-icon>
+            <h3>Galones Vendidos</h3>
+          </div>
+          <p class="kpi-value">420.5 Gln</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="section">
+      <h2>Alertas de Inventario</h2>
+      <div class="alert-card">
+        <p>⚠️ <strong>G-95</strong> se encuentra por debajo del nivel mínimo establecido.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Estado de Tanques</h2>
+      
+      <div class="stock-item">
+        <p>Gasohol 90 Oxi - 65%</p>
+        <div class="bar">
+          <div class="fill green" style="width: 65%"></div>
+        </div>
+      </div>
+
+      <div class="stock-item">
+        <p>Gasohol 95 Oxi - 18%</p>
+        <div class="bar">
+          <div class="fill red" style="width: 18%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button routerLink="/app/ventas">Nueva Venta</button>
+    </div>
+
+  </div>
+</ion-content>

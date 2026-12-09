@@ -1,0 +1,92 @@
+<ion-header class="ion-no-border tech-header">
+  <ion-toolbar class="form-toolbar">
+    <ion-title>Registrar Nueva Venta</ion-title>
+    <ion-button slot="end" fill="clear" color="danger" (click)="cerrar()">CERRAR</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-bg ion-padding">
+  <div class="stepper-indicator">
+    <span [class.active]="pasoActual === 1">1. Cabecera</span>
+    <span [class.active]="pasoActual === 2">2. Despacho</span>
+  </div>
+
+  <form [formGroup]="ventaForm">
+    
+    <div *ngIf="pasoActual === 1" class="fade-in">
+      <ion-item class="form-item full-width">
+        <ion-label position="stacked">Nro. Surtidor / Isla</ion-label>
+        <ion-input type="text" formControlName="surtidor" placeholder="Ej: S-01"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item full-width">
+        <ion-label position="stacked">Placa Vehículo</ion-label>
+        <ion-input type="text" formControlName="placa" placeholder="Ej: ABC-123" class="uppercase-input"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item full-width">
+        <ion-label position="stacked">Método de Pago</ion-label>
+        <ion-select formControlName="metodoPago" interface="popover">
+          <ion-select-option value="Efectivo">Efectivo</ion-select-option>
+          <ion-select-option value="Tarjeta">Tarjeta Débito/Crédito</ion-select-option>
+          <ion-select-option value="Yape">Yape</ion-select-option>
+          <ion-select-option value="Plin">Plin</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="action-container">
+        <ion-button expand="block" class="btn-submit" (click)="avanzar()">
+          Siguiente Paso
+        </ion-button>
+      </div>
+    </div>
+
+    <div *ngIf="pasoActual === 2" class="fade-in">
+      <ion-item class="form-item full-width">
+        <ion-label position="stacked">Seleccionar Combustible</ion-label>
+        <ion-select formControlName="combustibleId" interface="popover" placeholder="Seleccione un producto" (ionChange)="onCombustibleChange()">
+          <ion-select-option *ngFor="let c of listaCombustibles" [value]="c.id">
+            {{ c.nombre_comercial || c.nombre }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="form-row">
+        <ion-item class="form-item size-half">
+          <ion-label position="stacked">Cantidad (Litros)</ion-label>
+          <ion-input type="number" formControlName="cantidad" placeholder="0.00"></ion-input>
+        </ion-item>
+
+        <ion-item class="form-item size-half">
+          <ion-label position="stacked">Precio Unitario (S/)</ion-label>
+          <ion-input type="number" formControlName="precioUnitario" placeholder="0.00"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="totales-display">
+        <div class="total-row">
+          <span>Subtotal (Neto):</span>
+          <span>S/ {{ subtotal.toFixed(2) }}</span>
+        </div>
+        <div class="total-row">
+          <span>IGV (18%):</span>
+          <span>S/ {{ igv.toFixed(2) }}</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total a Pagar:</span>
+          <span>S/ {{ total.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <div class="form-actions-row">
+        <ion-button fill="outline" class="btn-back" (click)="cambiarPaso(1)">
+          ANTERIOR
+        </ion-button>
+        <ion-button class="btn-submit" (click)="procesarDespachoFinal()" [disabled]="ventaForm.invalid">
+          PROCESAR VENTA
+        </ion-button>
+      </div>
+    </div>
+
+  </form>
+</ion-content>

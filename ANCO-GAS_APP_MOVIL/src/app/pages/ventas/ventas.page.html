@@ -1,0 +1,136 @@
+<ion-header class="ion-no-border minimal-header">
+  <ion-toolbar class="minimal-toolbar">
+    <ion-title>Historial de Despachos</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="cargarHistorialVentas()" class="btn-action-toolbar">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button (click)="abrirFormularioVenta()" class="btn-new-sale">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        NUEVA VENTA
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="minimal-bg">
+
+  <div *ngIf="cargando" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <span>Sincronizando transacciones...</span>
+  </div>
+
+  <div *ngIf="!cargando && listaVentas.length > 0" class="cards-feed fade-in">
+
+    <div *ngFor="let v of listaVentas" class="minimal-card">
+
+      <div class="card-header-row">
+        <div class="ticket-info">
+          <span class="lbl-ticket">
+            {{ v.correlativo || 'SIN CORRELATIVO' }}
+          </span>
+
+          <span class="lbl-date">
+            {{ v.fecha | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+        </div>
+
+        <div
+          class="payment-tag"
+          [ngClass]="(v.metodo_pago || '').toLowerCase()">
+
+          {{ v.metodo_pago || 'Efectivo' }}
+
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <ng-container *ngIf="v.ventas_detalle?.length > 0; else sinDetalle">
+
+          <div
+            class="product-item"
+            *ngFor="let det of v.ventas_detalle">
+
+            <div class="product-meta">
+
+              <span class="product-name">
+                {{ det.combustibles?.nombre || 'Combustible' }}
+              </span>
+
+              <span class="product-qty">
+                {{ det.cantidad | number:'1.2-2' }} Galones
+              </span>
+
+            </div>
+
+            <span class="product-unit-price">
+              S/ {{ det.precio_unitario | number:'1.2-2' }}
+            </span>
+
+          </div>
+
+        </ng-container>
+
+        <ng-template #sinDetalle>
+
+          <div class="product-item">
+            <div class="product-meta">
+              <span class="product-name">
+                Sin detalles registrados
+              </span>
+            </div>
+          </div>
+
+        </ng-template>
+
+      </div>
+
+      <div class="card-footer-row">
+
+        <div class="status-badge">
+          <span
+            class="dot"
+            [ngClass]="(v.estado || '').toLowerCase()">
+          </span>
+
+          <span class="status-text">
+            {{ v.estado | uppercase }}
+          </span>
+        </div>
+
+        <div class="total-box">
+          <span class="total-label">
+            TOTAL
+          </span>
+
+          <span class="total-value">
+            S/ {{ v.total | number:'1.2-2' }}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    *ngIf="!cargando && listaVentas.length === 0"
+    class="empty-state-container fade-in">
+
+    <div class="icon-circle">
+      <ion-icon name="receipt-outline"></ion-icon>
+    </div>
+
+    <h3>Sin ventas registradas</h3>
+
+    <p>
+      No existen ventas para mostrar.
+    </p>
+
+  </div>
+
+</ion-content>
